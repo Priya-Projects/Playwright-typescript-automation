@@ -7,3 +7,4 @@ tests/firsttest.spec.ts
 tests/forgotPassword.spec.ts
 tests/logintests.spec.ts
 test/services.spec.ts
+*.code-workspace
