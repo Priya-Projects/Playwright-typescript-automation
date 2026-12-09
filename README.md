@@ -1,6 +1,6 @@
 # Playwright + TypeScript UI Test Automation
 
-![Playwright tests](https://github.com/Priya-Projects/playwright-typescript-automation/actions/workflows/playwright.yml/badge.svg)
+![Playwright tests](https://github.com/Priya-Projects/Playwright-typescript-automation/actions/workflows/playwright.yml/badge.svg)
 
 UI test automation built with **Playwright** and **TypeScript**, running against [Sauce Demo](https://www.saucedemo.com), a public practice e-commerce site.
 
@@ -14,24 +14,38 @@ UI test automation built with **Playwright** and **TypeScript**, running against
 | GitHub Actions | CI pipeline |
 
 ## What is tested
-Locators concepts
-Lists concept
+- **Login**: valid user, locked-out user, data-driven invalid logins
+- **Inventory**: product count, sorting by price and name
+- **Cart**: add, remove, badge count
+- **Locators and lists** (learning tests): `locators.spec.ts`, `list.spec.ts`, `services.spec.ts`
+
 ## Project structure
 
 ```
 .
-├── tests/                     # Test files (*.spec.ts)
-├── pages/                     # Page Objects (once added)
-├── playwright.config.ts       # Playwright configuration
-├── package.json               # Dependencies and scripts
-└── README.md
+├── tests/                     # Test files (*.spec.ts), they only describe the scenario
+├── pages/                     # Page Objects: locators + actions per page
+│   ├── LoginPage.ts
+│   ├── InventoryPage.ts
+│   └── CartPage.ts
+├── fixtures/
+│   └── test-fixtures.ts       # Custom test object: page objects + logged-in setup
+├── data/
+│   └── users.ts               # Test users (public demo credentials)
+├── playwright.config.ts       # baseURL, testIdAttribute, reporter, projects
+├── tsconfig.json
+└── package.json               # Dependencies and scripts
 ```
+
+### How the pieces fit
+
+Tests import `test` from `fixtures/test-fixtures.ts` instead of `@playwright/test`. A test asks for what it needs (`loginPage`, `cartPage`, or `loggedInInventory` for a user already logged in), and Playwright creates it. Locators live only in the page objects, so a UI change is fixed in one place.
 ## Setup
 
 ```powershell
 # 1. Clone the repository
 git clone https://github.com/Priya-Projects/Playwright-typescript-automation.git
-cd playwright-typescript-automation
+cd Playwright-typescript-automation
 
 # 2. Install dependencies
 npm ci
@@ -54,6 +68,12 @@ Run with a visible browser:
 npm run test:headed
 ```
 
+Run only the smoke tests (tagged `@smoke`):
+
+```powershell
+npm run test:smoke
+```
+
 Run a single file:
 
 ```powershell
@@ -68,16 +88,20 @@ npm run report
 
 ## Key features
 
+- Page Object Model and custom fixtures (`test.extend`)
+- `baseURL` and `testIdAttribute: 'data-test'` set once in the config
+- Data-driven tests and `@smoke` tags
 - Locators based on user-facing attributes: `getByRole`, `getByText`, `getByTestId`
 - Web-first assertions with Playwright's automatic waiting and retry
 - HTML report with screenshots and traces for failed tests
 
 ## Roadmap
 
-- [ ] Page Object Model
-- [ ] Fixtures for shared setup (login)
+- [x] Page Object Model
+- [x] Fixtures for shared setup (login)
+- [x] CI pipeline (GitHub Actions)
+- [ ] Faster login with saved `storageState`
 - [ ] Combined API + UI test
-- [ ] CI pipeline (GitHub Actions)
 
 ## Related project
 
